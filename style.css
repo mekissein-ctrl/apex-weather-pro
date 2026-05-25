@@ -82,4 +82,37 @@ input:checked + .slider:before { transform: translateX(22px); }
 .text-blue { color: #38bdf8; } .text-green { color: #4ade80; } .text-purple { color: #c084fc; } .text-orange { color: #fb923c; }
 .aqi-1 { color: #4ade80; } .aqi-2 { color: #a3e635; } .aqi-3 { color: #facc15; } .aqi-4 { color: #fb923c; } .aqi-5 { color: #f87171; }
 
-@keyframes flashBorder { from { border-color: rgba(239,68,68,0.3); } to { border-color: rgba(239,68,68,0.8); } }
+@keyframes flashBorder { from { border-color: rgba(239,68,68,0.3); } to { border-color: rgba(239,68,68,0.8); } }/* =========================================
+   MOBILE RESPONSIVENESS (SMART LAYOUT)
+========================================= */
+@media (max-width: 600px) {
+    /* Reduce outer padding to give the app more room */
+    body { padding: 12px; }
+    .app-shell { padding: 20px; border-radius: 24px; }
+    
+    /* Stack the search bar and the unit toggle */
+    .app-header { flex-direction: column; align-items: stretch; gap: 16px; }
+    .search-wrapper { max-width: 100%; box-sizing: border-box; }
+    .unit-toggle-container { align-self: center; }
+    
+    /* Scale down the massive hero text */
+    .panel-hero h1 { font-size: 1.8rem; }
+    #temperature { font-size: 3.8rem; }
+    
+    /* Neatly organize the mini-cards into a 2x2 grid instead of crushing them */
+    .panel-advanced, .panel-metrics { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mini-card { padding: 14px; }
+    .card-body h3 { font-size: 1.2rem; }
+    
+    /* Prevent the 5-day forecast text from overlapping */
+    .forecast-row { padding: 10px; gap: 4px; }
+    .forecast-row .day-title { font-size: 0.85rem; }
+    .forecast-row .condition-badge { font-size: 0.75rem; }
+    .forecast-row img { width: 30px; height: 30px; }
+    .forecast-row .rain-chance { font-size: 0.75rem; }
+    .forecast-row .range-block { font-size: 0.9rem; }
+    
+    /* Ensure charts and maps don't break their containers */
+    .chart-holder { height: 150px; }
+    #radarMap { height: 180px; }
+}
