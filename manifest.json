@@ -1,0 +1,21 @@
+{
+  "name": "Apex Weather Pro",
+  "short_name": "Apex",
+  "description": "Enterprise-grade weather and lifestyle dashboard.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "icons": [
+    {
+      "src": "https://openweathermap.org/img/wn/02d@4x.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://openweathermap.org/img/wn/02d@4x.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

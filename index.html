@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Pro Weather Dashboard</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#060b14">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="video-background-container">
+        <video id="bgVideo" autoplay loop muted playsinline></video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="app-shell" id="appShell">
+        <header class="app-header">
+            <div class="search-wrapper">
+                <button id="locationBtn" class="action-icon" title="Locate Device"><i class="fas fa-location-crosshairs"></i></button>
+                <input type="text" id="cityInput" placeholder="Search cities..." autocomplete="off">
+                <button id="voiceBtn" class="action-icon" title="Voice Search"><i class="fas fa-microphone"></i></button>
+                <button id="favoriteBtn" class="action-icon" title="Save City"><i class="far fa-star"></i></button>
+                <button id="searchBtn" class="action-icon" title="Search"><i class="fas fa-magnifying-glass"></i></button>
+            </div>
+            
+            <div class="unit-toggle-container">
+                <span class="unit-label">°C</span>
+                <label class="switch"><input type="checkbox" id="unitCheckbox"><span class="slider round"></span></label>
+                <span class="unit-label">°F</span>
+            </div>
+        </header>
+
+        <div class="saved-cities-bar" id="savedCitiesContainer"></div>
+
+        <div id="weatherAlert" class="alert-banner" style="display: none;">
+            <i class="fas fa-triangle-exclamation"></i> <span id="alertMessage">Severe Weather Warning</span>
+        </div>
+
+        <main class="dashboard-grid">
+            <section class="panel-hero pro-card">
+                <div class="hero-header"><h1 id="cityName">Loading...</h1><p id="currentDate">---</p></div>
+                <div class="hero-body">
+                    <img id="weatherIcon" src="" alt="" style="display: none;">
+                    <h2 id="temperature">--°</h2>
+                    <p id="description">---</p>
+                </div>
+                <div class="hero-footer">
+                    <span><i class="fas fa-arrow-up text-orange"></i> High: <strong id="highTemp">--°</strong></span>
+                    <span class="separator">|</span>
+                    <span><i class="fas fa-arrow-down text-blue"></i> Low: <strong id="lowTemp">--°</strong></span>
+                </div>
+            </section>
+
+            <section class="panel-hourly pro-card">
+                <h3><i class="far fa-clock"></i> 24-Hour Temp & Rain Forecast</h3>
+                <div class="chart-holder"><canvas id="tempChart"></canvas></div>
+            </section>
+
+            <section id="lifestyleAdvice" class="pro-card advice-card">
+                Analyzing current atmospheric parameters...
+            </section>
+
+            <section class="panel-advanced">
+                <div class="pro-card mini-card">
+                    <div class="card-head"><i class="fas fa-sun text-orange"></i> <h4>UV Index</h4></div>
+                    <div class="card-body"><h3 id="uvVal">--</h3><small id="uvDesc">---</small></div>
+                </div>
+                <div class="pro-card mini-card">
+                    <div class="card-head"><i class="fas fa-moon text-purple"></i> <h4>Moon Phase</h4></div>
+                    <div class="card-body"><h3 id="moonVal" style="font-size: 1.1rem;">--</h3><small id="stargazeVal">---</small></div>
+                </div>
+                <div class="pro-card mini-card">
+                    <div class="card-head"><i class="fas fa-seedling text-green"></i> <h4>Pollen Levels</h4></div>
+                    <div class="card-body"><h3 id="pollenVal">--</h3><small id="pollenDesc">---</small></div>
+                </div>
+                <div class="pro-card mini-card">
+                    <div class="card-head"><i class="fas fa-shirt text-blue"></i> <h4>Gear Suggestion</h4></div>
+                    <div class="card-body outfit-box" id="outfitBox">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-metrics">
+                <div class="pro-card mini-card"><div class="card-head"><i class="fas fa-droplet text-blue"></i> <h4>Humidity</h4></div><div class="card-body"><h3 id="humidityVal">--%</h3></div></div>
+                <div class="pro-card mini-card"><div class="card-head"><i class="fas fa-wind text-green"></i> <h4>Wind</h4></div><div class="card-body"><h3 id="windVal">--</h3></div></div>
+                <div class="pro-card mini-card"><div class="card-head"><i class="fas fa-arrow-up-from-horizon text-orange"></i> <h4>Sunrise</h4></div><div class="card-body"><h3 id="sunriseVal">--:--</h3></div></div>
+                <div class="pro-card mini-card"><div class="card-head"><i class="fas fa-arrow-down-to-horizon text-purple"></i> <h4>Sunset</h4></div><div class="card-body"><h3 id="sunsetVal">--:--</h3></div></div>
+                <div class="pro-card mini-card aqi-card" id="aqiCard"><div class="card-head"><i class="fas fa-smog text-orange"></i> <h4>Air Quality</h4></div><div class="card-body"><h3 id="aqiVal">--</h3><small id="aqiDesc">---</small></div></div>
+                <div class="pro-card mini-card"><div class="card-head"><i class="fas fa-eye text-blue"></i> <h4>Visibility</h4></div><div class="card-body"><h3 id="visibilityVal">-- km</h3></div></div>
+            </section>
+
+            <section class="pro-card map-panel">
+                <h3><i class="fas fa-map-location-dot"></i> Live Weather Location View</h3>
+                <div id="radarMap"></div>
+            </section>
+
+            <section class="panel-forecast pro-card">
+                <h3><i class="far fa-calendar-days"></i> 5-Day Extended Outlook</h3>
+                <div id="forecastContainer" class="forecast-row-layout"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
